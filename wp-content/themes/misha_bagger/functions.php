@@ -313,3 +313,75 @@ add_action('init', function() {
         'capability_type'    => 'post',
     ]);
 });
+
+add_action('init', function() {
+    register_post_type('vacancies', [
+        'labels' => [
+            'name'               => 'Вакансии',
+            'singular_name'      => 'Вакансия',
+            'add_new'            => 'Добавить вакансию',
+            'add_new_item'       => 'Добавить вакансию',
+            'edit_item'          => 'Редактировать вакансию',
+            'new_item'           => 'Новая вакансия',
+            'view_item'          => 'Просмотреть вакансию',
+            'search_items'       => 'Искать вакансии',
+            'not_found'          => 'Вакансий не найдено',
+            'not_found_in_trash' => 'В корзине нет вакансий',
+            'menu_name'          => 'Вакансии',
+        ],
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'show_in_admin_bar'  => true,
+        'show_in_nav_menus'  => true,
+        'has_archive'        => true,
+        'hierarchical'       => false,
+        'menu_position'      => 23,
+        'menu_icon'          => 'dashicons-businessperson',
+        'supports'           => ['title', 'editor', 'thumbnail'],
+        'rewrite'            => ['slug' => 'vacancies', 'with_front' => false],
+        'capability_type'    => 'post',
+    ]);
+});
+
+add_filter('single_template', function($template) {
+    if (get_post_type() === 'vacancies') {
+        $new_template = locate_template(['single-vacancies.php']);
+        if ($new_template) {
+            return $new_template;
+        }
+    }
+    return $template;
+});
+
+add_action('init', function() {
+    register_post_type('teachers', [
+        'labels' => [
+            'name'               => 'Преподаватели',
+            'singular_name'      => 'Преподаватель',
+            'add_new'            => 'Добавить преподавателя',
+            'add_new_item'       => 'Добавить преподавателя',
+            'edit_item'          => 'Редактировать преподавателя',
+            'new_item'           => 'Новый преподаватель',
+            'view_item'          => 'Просмотреть преподавателя',
+            'search_items'       => 'Искать преподавателей',
+            'not_found'          => 'Преподавателей не найдено',
+            'not_found_in_trash' => 'В корзине нет преподавателей',
+            'menu_name'          => 'Преподаватели',
+        ],
+        'public'             => false,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'show_in_admin_bar'  => true,
+        'show_in_nav_menus'  => false,
+        'has_archive'        => false,
+        'hierarchical'       => false,
+        'menu_position'      => 24,
+        'menu_icon'          => 'dashicons-groups',
+        'supports'           => ['title', 'editor', 'thumbnail'],
+        'rewrite'            => ['slug' => 'teachers', 'with_front' => false],
+        'capability_type'    => 'post',
+    ]);
+});

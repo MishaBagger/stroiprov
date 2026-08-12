@@ -184,6 +184,80 @@ $bg_url = $bg_image_id ? wp_get_attachment_image_url($bg_image_id, 'full') : '';
     </div>
 </section>
 
+<!-- Преподаватели -->
+<section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <span class="inline-block bg-primary-100 text-primary-600 px-4 py-1 rounded-full text-sm font-semibold font-sans uppercase tracking-wider"><?php the_field('accent_teachers', $page_id) ?></span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 font-arimo mt-3"><?php the_field('title_teachers', $page_id) ?></h2>
+            <div class="w-20 h-1 bg-linear-to-r from-primary-500 to-secondary mx-auto mt-4 rounded-full"></div>
+            <p class="text-gray-600 font-golos mt-4 max-w-2xl mx-auto">
+                <?php the_field('content_teachers', $page_id) ?> 
+            </p>
+        </div>
+
+        <?php
+        $teachers = new WP_Query([
+            'post_type'      => 'teachers',
+            'posts_per_page' => -1,
+            'orderby'        => 'title',
+            'order'          => 'ASC',
+        ]);
+        ?>
+
+        <?php if ($teachers->have_posts()) : ?>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <?php while ($teachers->have_posts()) : $teachers->the_post(); 
+                    $position = get_field('teacher_position');
+                    $experience = get_field('teacher_experience');
+                    $description = get_field('teacher_description');
+                ?>
+                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 group text-center">
+                        
+                        <div class="relative pt-6 px-6">
+                            <?php if (has_post_thumbnail()) : ?>
+                                <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-primary-100 group-hover:border-primary-500 transition-colors duration-300">
+                                    <img src="<?php the_post_thumbnail_url('medium'); ?>" 
+                                         alt="<?php the_title(); ?>" 
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                            <?php else : ?>
+                                <div class="w-32 h-32 mx-auto rounded-full bg-primary-100 flex items-center justify-center border-4 border-primary-100 group-hover:border-primary-500 transition-colors duration-300">
+                                    <svg class="w-16 h-16 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary-800 font-arimo">
+                                <?php the_title(); ?>
+                            </h3>
+                            <?php if ($position) : ?>
+                                <p class="text-sm text-primary-500 font-semibold font-golos mt-0.5"><?php echo esc_html($position); ?></p>
+                            <?php endif; ?>
+                            <?php if ($experience) : ?>
+                                <p class="text-xs text-gray-400 font-golos mt-1">Стаж: <?php echo esc_html($experience); ?></p>
+                            <?php endif; ?>
+                            <?php if ($description) : ?>
+                                <p class="text-sm text-gray-600 font-golos mt-3 leading-relaxed line-clamp-3">
+                                    <?php echo esc_html($description); ?>
+                                </p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                <?php endwhile; ?>
+            </div>
+            <?php wp_reset_postdata(); ?>
+        <?php else : ?>
+            <div class="text-center py-12 bg-gray-50 rounded-2xl border border-gray-200">
+                <p class="text-gray-500 font-golos">Преподаватели будут добавлены скоро</p>
+            </div>
+        <?php endif; ?>
+    </div>
+</section>
+
 <!-- Секция с дополнительной конверсией -->
 <section class="relative bg-secondary-light py-16 overflow-hidden">
 

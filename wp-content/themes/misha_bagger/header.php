@@ -34,11 +34,11 @@
                     <?php endif; ?>
                 </a>
 
-                <nav id="desktop_menu" class="hidden lg:flex items-center xl:space-x-8 lg:space-x-2 text-base font-medium">
+                <nav id="desktop_menu" class="hidden lg:flex items-center xl:space-x-8 lg:space-x-3 text-base font-medium">
                     <?php
                     wp_nav_menu([
                         'theme_location' => 'primary',
-                        'menu_class'     => 'flex items-center xl:space-x-8 lg:space-x-2 text-base font-medium',
+                        'menu_class'     => 'flex items-center xl:space-x-8 lg:space-x-3 text-base font-medium',
                         'container'      => false,
                         'fallback_cb'    => false,
                         'depth'          => 1,

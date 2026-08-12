@@ -3,6 +3,27 @@ $home_page = get_page_by_path('main');
 $cookies_page_id = $home_page ? $home_page->ID : 0;
 ?>
 
+<section class="py-16 bg-primary-100">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto">
+            
+            <div class="text-center mb-8">
+                <span class="inline-block bg-primary-300 text-primary-600 px-4 py-1 rounded-full text-sm font-semibold font-sans uppercase tracking-wider">Консультация</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-primary-900 font-arimo mt-3">Остались вопросы?</h2>
+                <div class="w-20 h-1 bg-linear-to-r from-primary-500 to-secondary mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-600 font-golos mt-4 max-w-xl mx-auto">
+                    Получите консультацию, заполнив форму. Мы свяжемся с вами в ближайшее время.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-gray-100">
+                <?php echo do_shortcode('[contact-form-7 id="b9cb79f" title="Форма обратной связи"]'); ?>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 <footer class="w-full bg-primary-700 border-t border-primary-700">
     <div class="container mx-auto px-4 sm:px-6 py-12">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -81,22 +102,6 @@ $cookies_page_id = $home_page ? $home_page->ID : 0;
         </div>
 </footer>
 
-<div id="modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-9999 flex items-center justify-center opacity-0 invisible transition-all duration-300">
-
-    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 xs:max-w-[90%] sm:max-w-md mx-auto">
-        <button id="modal-close" class="absolute top-3 right-4 text-gray-400 hover:text-gray-800 text-3xl cursor-pointer transition-colors duration-200 bg-transparent border-0 leading-none">
-            &times;
-        </button>
-
-        <?php echo do_shortcode('[contact-form-7 id="c356283" title="Заявка с главной страницы"]'); ?>
-
-        
-
-    </div>
-
-
-</div>
-
 <div id="cookie-notice" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-9999 max-w-2xl w-[90%] bg-primary-900 text-gray-200 px-4 py-4 md:px-6 md:py-5 rounded-xl shadow-2xl border border-primary-700 transition-all duration-700 transform translate-y-10 opacity-0 pointer-events-none">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
         <p class="text-sm sm:text-base xs:text-xs font-golos text-gray-200 leading-relaxed sm:text-left">
@@ -110,6 +115,17 @@ $cookies_page_id = $home_page ? $home_page->ID : 0;
         </button>
     </div>
 </div>
+
+<div id="modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-9999 flex items-center justify-center opacity-0 invisible transition-all duration-300">
+    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 xs:max-w-[90%] sm:max-w-md mx-auto">
+        <button id="modal-close" class="absolute top-3 right-4 text-gray-400 hover:text-gray-800 text-3xl cursor-pointer transition-colors duration-200 bg-transparent border-0 leading-none">
+            &times;
+        </button>
+        <?php echo do_shortcode('[contact-form-7 id="c356283" title="Заявка с главной страницы"]'); ?>
+    </div>
+</div>
+
+
 
 <?php wp_footer(); ?>
 </body>
