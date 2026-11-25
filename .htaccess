@@ -1,3 +1,125 @@
+<IfModule mod_expires.c>
+
+    ExpiresActive On
+
+    # Изображения (1 год)
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+
+    # CSS и JS (1 месяц)
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+
+    # Шрифты (1 год)
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+
+    # HTML, XML, JSON (1 час)
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType application/xml "access plus 1 hour"
+    ExpiresByType application/json "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_headers.c>
+ Header set X-Frame-Options "SAMEORIGIN"
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    # Кеширование статики
+    <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|gif|mp4|webm|woff|woff2|ttf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.(html|xml|json)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+
+    # Включаем сжатие
+    <FilesMatch "\.(css|js|html|xml|json|svg)$">
+        Header append Vary "Accept-Encoding"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{QUERY_STRING} ^author=([0-9]*)
+RewriteRule ^$ - [F]
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Блокируем список пользователей
+RewriteCond %{REQUEST_URI} ^/wp-json/wp/v2/users [NC]
+RewriteRule ^(.*)$ - [F,L]
+
+# Блокируем конкретного пользователя по ID
+RewriteCond %{REQUEST_URI} ^/wp-json/wp/v2/users/([0-9]+) [NC]
+RewriteRule ^(.*)$ - [F,L]
+</IfModule>
+
+# Включение сжатия Gzip
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/json application/javascript application/json
+</IfModule>
+
+# Безопасность: запрещаем просмотр папок
+Options -Indexes
+
+<Files xmlrpc.php>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Защита wp-config.php
+<Files wp-config.php>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Защита .htaccess
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Защита .env
+<Files ".env">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Защита .git
+<FilesMatch "^\.git">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Защита .htaccess, .htpasswd
+<FilesMatch "^\.ht">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Защита конфигов и бэкапов
+<FilesMatch "\.(env|log|sql|bak|old|ini|conf|config)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Защита README, LICENSE
+<FilesMatch "^(README|readme|LICENSE|CHANGELOG|composer|package)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
 
 # BEGIN WordPress
 # Директивы (строки) между `BEGIN WordPress` и `END WordPress`
@@ -6,11 +128,11 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteBase /stroiprov/
+RewriteBase /
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /stroiprov/index.php [L]
+RewriteRule . /index.php [L]
 </IfModule>
 
 # END WordPress
