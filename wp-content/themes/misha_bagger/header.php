@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://maps.yandex.net">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Golos+Text:wght@400..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" as="style">
     <?php wp_head(); ?>
+   
 </head>
 
 <body <?php body_class(); ?>>

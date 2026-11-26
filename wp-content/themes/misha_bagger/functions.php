@@ -67,6 +67,9 @@ add_filter('nav_menu_link_attributes', function ($atts, $item, $args) {
     return $atts;
 }, 10, 3);
 
+// КРИНЖ вордпресс РЕСТ АПИ по умолчанию отдает всем данные )))
+
+
 // Вынесен скрипт в отдельный файл, подключение в футере
 
 function stroiprov_menu()
