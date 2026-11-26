@@ -11,7 +11,7 @@ $page_id = get_the_ID();
     <p class="text-sm text-gray-700 font-golos leading-relaxed">
         <?php the_field('programs_note_text', $page_id); ?>
     </p>
-    <?php 
+    <?php
     $note_file = get_field('programs_note_file', $page_id);
     if ($note_file) :
         $file_url = is_array($note_file) ? $note_file['url'] : wp_get_attachment_url($note_file);
@@ -19,7 +19,7 @@ $page_id = get_the_ID();
     ?>
         <a href="<?php echo esc_url($file_url); ?>" download class="shrink-0 inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-400 text-white font-semibold text-sm py-2 px-5 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <?php echo esc_html($file_title); ?>
         </a>
@@ -59,7 +59,11 @@ $programs = new WP_Query([
                     ?>
                         <tr class="border-b border-gray-200 hover:bg-primary-50 transition-colors">
                             <td class="px-6 py-4 font-medium text-gray-900">
-                                <?php echo esc_html(get_the_title() ?: '—'); ?>
+                                <a
+                                    href="<?php echo esc_url(get_permalink()); ?>"
+                                    class="text-primary-500 hover:text-secondary hover:underline underline-offset-4 transition-colors duration-300">
+                                    <?php echo esc_html(get_the_title() ?: '—'); ?>
+                                </a>
                             </td>
                             <td class="px-6 py-4 text-gray-500 text-sm max-w-50">
                                 <?php echo esc_html($description ?: '—'); ?>

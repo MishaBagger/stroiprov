@@ -388,3 +388,34 @@ add_action('init', function() {
         'capability_type'    => 'post',
     ]);
 });
+
+add_action('init', function() {
+    register_post_type('program_protection', [
+        'labels' => [
+            'name'               => 'Обучение по охране труда',
+            'singular_name'      => 'Обучение по охране труда',
+            'add_new'            => 'Добавить программу',
+            'add_new_item'       => 'Добавить программу обучения ОТ',
+            'edit_item'          => 'Редактировать программу',
+            'new_item'           => 'Новая программа',
+            'view_item'          => 'Просмотреть программу',
+            'search_items'       => 'Искать программы',
+            'not_found'          => 'Программ не найдено',
+            'not_found_in_trash' => 'В корзине нет программ',
+            'menu_name'          => 'Обучение по ОТ',
+        ],
+        'public'             => true,
+        'publicly_queryable' => true,
+        'show_ui'            => true,
+        'show_in_menu'       => true,
+        'show_in_admin_bar'  => true,
+        'show_in_nav_menus'  => false,
+        'has_archive'        => false,
+        'hierarchical'       => false,
+        'menu_position'      => 20,
+        'menu_icon'          => 'dashicons-welcome-learn-more',
+        'supports'           => ['title', 'editor', 'thumbnail'],
+        'rewrite'            => ['slug' => 'ohrana-truda', 'with_front' => false],
+        'capability_type'    => 'post',
+    ]);
+});
